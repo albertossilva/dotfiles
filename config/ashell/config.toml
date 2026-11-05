@@ -73,15 +73,15 @@ name = "Clipboard"
 icon = "󰅍"
 command = "sleep 0.1 && ~/.config/scripts/cliphist.sh"
 
-[workspaces]
-visibility_mode = "All"
-group_by_monitor = false
-enable_workspace_filling = false
-workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+# [workspaces]
+# visibility_mode = "All"
+# # group_by_monitor = false
+# # enable_workspace_filling = false
+# # workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
 
 [updates]
 check_cmd = "yay -Qu"
-update_cmd = "kitty --class dotfiles-floating -e ~/.config/scripts/installUpdates.sh &"
+update_cmd = "ghostty --class dotfiles-floating -e ~/.config/scripts/installUpdates.sh &"
 interval = 3600
 
 [settings]

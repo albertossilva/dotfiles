@@ -45,16 +45,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("hyprpm reload -n")
 	hl.exec_cmd("~/.config/scripts/xdg.sh")
 	hl.exec_cmd("firefox")
-	hl.exec_cmd("kitty -e ~/.config/scripts/startTmux.sh")
+	hl.exec_cmd("ghostty")
 end)
-
-local function update_visibility(window)
-	local visible = window.fullscreen ~= 1
-	-- hl.exec_cmd("ashell msg toggle-visibility")
-end
-
-hl.on("window.active", update_visibility)
-hl.on("window.fullscreen", update_visibility)
 
 local home = os.getenv("HOME")
 local colors = dofile(home .. "/.cache/wal/colors-hyprland.lua")
@@ -336,7 +328,6 @@ set_workspace({ class = "Postman" }, 3)
 set_workspace({ class = "steam" }, 5)
 set_workspace({ class = "Spotify" }, 10)
 
-force_float("kitty", { opacity = "0.98 0.8 0.98", float = false })
 force_float("org.pulseaudio.pavucontrol", { size = "1000 600", pin = true })
 force_float("blueman-manager", { size = "800 500", pin = true })
 force_float("nm-connection-editor", { size = "900 600", pin = true })

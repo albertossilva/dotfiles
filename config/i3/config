@@ -51,7 +51,7 @@ floating_modifier $mod
 tiling_drag modifier titlebar
 
 # start a terminal
-bindsym $mod+Return exec kitty
+bindsym $mod+Return exec ghostty
 bindsym $mod+b exec ~/.config/.settings/browser.sh
 bindsym $mod+Shift+f exec ~/.config/.settings/filemanager.sh
 bindsym $mod+Shift+v exec ~/.config/scripts/cliphist.sh
