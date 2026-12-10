@@ -1,18 +1,7 @@
 #!/bin/bash
-# ----------------------------------------------------- 
-# Requires pacman-contrib trizen
-
-# ----------------------------------------------------- 
-# Define threshholds for color indicators
-# ----------------------------------------------------- 
-
 threshhold_green=0
 threshhold_yellow=25
 threshhold_red=100
-
-# ----------------------------------------------------- 
-# Calculate available updates pacman and aur (with trizen)
-# ----------------------------------------------------- 
 
 if ! updates_arch=$(checkupdates 2> /dev/null | wc -l ); then
     updates_arch=0

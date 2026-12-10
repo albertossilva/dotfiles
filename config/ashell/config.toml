@@ -15,16 +15,17 @@ enabled = true
 [appearance]
 scale_factor = 1.6
 font_name = "MesloLGL Nerd Font"
-success_color = "#D27B65"
-warning_color = "#f9e2af"
-danger_color = "#f38ba8"
 
-background_color = "#080303"
-primary_color = "#55D3B3"
-text_color = "#859DB9"
+success_color = "#7C788B"
+warning_color = "#B28280"
+danger_color = "#4C6C8E"
 
-workspace_colors = ["#55D3B3"]
-special_workspace_colors = ["#F3BA6E"]
+background_color = "#040301"
+primary_color = "#7C788B"
+text_color = "#FFF9B3"
+
+workspace_colors = ["#7C788B"]
+special_workspace_colors = ["#B28280"]
 
 [appearance.menu]
 opacity = 0.85
@@ -53,6 +54,10 @@ toast_timeout = 1500
 toast_limit = 3
 toast_max_height = 150
 
+[window_title]
+mode = "Title"
+truncate_title_after_length = 400
+
 [[CustomModule]]
 name = "appLauncher"
 icon = "󱗼"
@@ -73,14 +78,15 @@ name = "Clipboard"
 icon = "󰅍"
 command = "sleep 0.1 && ~/.config/scripts/cliphist.sh"
 
-# [workspaces]
-# visibility_mode = "All"
-# # group_by_monitor = false
-# # enable_workspace_filling = false
-# # workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+[workspaces]
+indicator_format = "NameAndIcons"
+visibility_mode = "All"
+group_by_monitor = false
+enable_workspace_filling = false
+workspace_names = ["T", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
 
 [updates]
-check_cmd = "yay -Qu"
+check_cmd = "yay -Quu"
 update_cmd = "ghostty --class dotfiles-floating -e ~/.config/scripts/installUpdates.sh &"
 interval = 3600
 
@@ -98,9 +104,3 @@ logout_cmd = "~/.config/scripts/power.sh logout"
 name = "Wallpapers"
 icon = "󰸉"
 command = "~/.config/wallpapers/choose_wallpaper"
-
-[[settings.CustomButton]]
-name = "Do Not Disturb"
-icon = "󰂛"
-status_command = "~/.config/scripts/notifications-state.sh"
-command = "~/.config/scripts/toggle-notifications-state.sh"

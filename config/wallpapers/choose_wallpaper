@@ -18,3 +18,5 @@ sh ~/.config/wallpapers/wallpaper.sh $selected
 cache="$HOME/.cache/wal/wallpaper-chosen"
 rm -f "$cache"
 echo "$selected" > "$cache"
+
+

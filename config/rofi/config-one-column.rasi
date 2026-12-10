@@ -1,0 +1,64 @@
+@import "~/.cache/wal/colors-rofi-pywal"
+@import "~/.config/.settings/rofi-font.rasi"
+@import "~/.config/.settings/rofi-border.rasi"
+@import "~/.cache/current_wallpaper.rasi"
+
+configuration {
+  modi: "drun";
+  window-format: "{w} · {c}";
+}
+
+window {
+  width:  600px;
+  height: 600px;
+  transparency: "real";
+  location: center;
+  anchor: center;
+  fullscreen: false;
+  padding: 0px;
+
+  border: 1px solid;
+  border-color: @foreground;
+  background-image: @wallpaper-both;
+}
+
+inputbar {
+  spacing: 10px;
+  padding: 15px;
+  orientation: horizontal;
+  background-color: @background;
+  children: [ "textbox-prompt-colon", "entry" ];
+}
+
+entry {
+  cursor: text;
+  placeholder: "";
+}
+
+textbox-prompt-colon {
+  str: "󰏘";
+  padding: 0px 5px 0px 0px;
+}
+
+listview {
+  columns: 1;
+  scrollbar: false;
+  spacing: 5px;
+  padding: 5px;
+  border: 0px solid;
+}
+
+element {
+  padding: 0px;
+  background-color: transparent;
+  border: 1px solid;
+  border-color: transparent;
+}
+
+element normal.normal, element alternate.normal, element selected.normal {
+  background-color: inherit;
+}
+
+element selected.normal {
+  border-color: @foreground;
+}

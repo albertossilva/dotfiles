@@ -5,14 +5,8 @@
 /* ---- Configuration ---- */
 configuration {
     modi:                       "drun";
-    show-icons:                 false;
-    icon-theme:                 "kora";
-    display-drun:               "";
     hover-select:               true;
-    me-select-entry:            "";
-    me-accept-entry:            "MousePrimary";
-    drun-display-format:        "{name}";
-    window-format:              "{w} · {c} · {t}";
+    window-format:              "{w} · {c}";
 }
 
 
@@ -65,7 +59,6 @@ textbox-prompt-colon {
 }
 
 entry {
-    enabled:                      true;
     background-color:             transparent;
     text-color:                   inherit;
     cursor:                       text;

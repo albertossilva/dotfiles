@@ -15,9 +15,6 @@ configuration {
 /* ---- Load pywal colors (custom wal template) ---- */
 @import "~/.cache/wal/colors-rofi-pywal"
 
-/* ---- Load wallpaper ---- */
-/* @import "~/.cache/current_wallpaper.rasi" */
-
 /* ---- Load border width ---- */
 @import "~/.config/.settings/rofi-border.rasi"
 
@@ -49,7 +46,6 @@ mainbox {
     spacing:                      0px;
     margin:                       0px;
     background-color:             @background;
-    background-image:             @current-image;
     children:                     ["listbox"];
 }
 

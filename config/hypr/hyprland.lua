@@ -139,7 +139,7 @@ hl.config({
 		kb_layout = "us, us",
 		kb_variant = "mac, intl",
 		kb_model = "",
-		kb_options = "ctrl:nocaps,lv3:alt_switch",
+		kb_options = "ctrl:nocaps,lv3:ralt_alt",
 		kb_rules = "",
 
 		numlock_by_default = true,
@@ -181,11 +181,12 @@ local SETTINGS = "~/.config/.settings/"
 local SCRIPTS = "~/.config/scripts/"
 
 -- Applications
-bindCommand("Return", SETTINGS .. "terminal.sh")
+bindCommand("Return", SETTINGS .. "terminal.sh --new")
 bindCommand("Space", "walker")
 bindCommand("R", "hyprlauncher") -- backup for walker
 bindCommand("A", SETTINGS .. "ai.sh")
 bindCommand("B", SETTINGS .. "browser.sh")
+bindCommand("T", SETTINGS .. "terminal.sh")
 bindCommand("E", SETTINGS .. "filemanager.sh")
 bindCommand("SHIFT + W", SETTINGS .. "choose-wallpaper.sh")
 bindCommand("SHIFT + E", SETTINGS .. "choose-emoji.sh")
@@ -200,7 +201,7 @@ bind("Page_Down", hl.dsp.exit())
 
 -- Window management
 bind("F", hl.dsp.window.fullscreen())
-bind("T", hl.dsp.window.float())
+bind("SHIFT + T", hl.dsp.window.float())
 bind("C", hl.dsp.window.center())
 bind("Tab", hl.dsp.window.cycle_next())
 
@@ -332,6 +333,7 @@ force_float("org.pulseaudio.pavucontrol", { size = "1000 600", pin = true })
 force_float("blueman-manager", { size = "800 500", pin = true })
 force_float("nm-connection-editor", { size = "900 600", pin = true })
 force_float("io.missioncenter.MissionCenter", { size = "1200 800", pin = true })
+force_float("hyprland-share-picker", { size = "800 1200", pin = true })
 
 force_float("qalculate-gtk", { size = "1000 600" })
 force_float("org.gnome.DiskUtility", { size = "700 600" })

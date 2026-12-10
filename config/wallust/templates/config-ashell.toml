@@ -14,7 +14,7 @@ enabled = true
 
 [appearance]
 scale_factor = 1.6
-font_name = "Fira Sans"
+font_name = "MesloLGL Nerd Font"
 
 success_color = "{{ color1 }}"
 warning_color = "{{ color3 }}"
@@ -29,7 +29,7 @@ special_workspace_colors = ["{{ color3 }}"]
 
 [appearance.menu]
 opacity = 0.85
-backdrop = 0.6
+backdrop = 0.3
 
 [modules]
 left = [["appLauncher", "ai", "fileExplorer", "Workspaces"]]
@@ -79,13 +79,14 @@ icon = "󰅍"
 command = "sleep 0.1 && ~/.config/scripts/cliphist.sh"
 
 [workspaces]
+indicator_format = "NameAndIcons"
 visibility_mode = "All"
 group_by_monitor = false
 enable_workspace_filling = false
-workspace_names = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
+workspace_names = ["T", "2", "3", "4", "5", "6", "7", "8", "9", "0"]
 
 [updates]
-check_cmd = "yay -Qu"
+check_cmd = "yay -Quu"
 update_cmd = "ghostty --class dotfiles-floating -e ~/.config/scripts/installUpdates.sh &"
 interval = 3600
 
@@ -103,9 +104,3 @@ logout_cmd = "~/.config/scripts/power.sh logout"
 name = "Wallpapers"
 icon = "󰸉"
 command = "~/.config/wallpapers/choose_wallpaper"
-
-[[settings.CustomButton]]
-name = "Do Not Disturb"
-icon = "󰂛"
-status_command = "~/.config/scripts/notifications-state.sh"
-command = "~/.config/scripts/toggle-notifications-state.sh"

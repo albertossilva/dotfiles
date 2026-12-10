@@ -194,7 +194,7 @@ return {
         k("b", "<cmd>Telescope buffers<cr>", "Buffers"),
         k("c", "<cmd>bdelete<CR>", "Close Buffer"),
         k("e", "<cmd>NvimTreeToggle<cr>", "Explorer", i(icons.explorer, "yellow")),
-        k("E", "<cmd<NvimTreeFindFile<cr>", "Reveal in Explorer", i(icons.explorer, "yellow")),
+        k("E", "<cmd<NvimTreeFindFileToggle<cr>", "Reveal in Explorer", i(icons.explorer, "yellow")),
         k("F", "<cmd>Telescope live_grep theme=ivy<cr>", "Find (live grep)", i("󱪦", "purple")),
         k("k", "<cmd>Telescope current_buffer_fuzzy_find<cr>", "Fuzzy and go", i("󱎸", "green")),
         k("n", next_reference, "Next occurence", i(icons.swapRight)),

@@ -1,0 +1,7 @@
+backend = "fastresize"
+check_contrast = true
+
+palette = "salience-dark-balanced"
+
+[templates]
+rofi = { template = "selector", target = "~/.cache/wal/selector" }
