@@ -16,16 +16,16 @@ enabled = true
 scale_factor = 1.6
 font_name = "MesloLGL Nerd Font"
 
-success_color = "#7C788B"
-warning_color = "#B28280"
-danger_color = "#4C6C8E"
+success_color = "#8E5A5D"
+warning_color = "#C27773"
+danger_color = "#49928D"
 
-background_color = "#040301"
-primary_color = "#7C788B"
-text_color = "#FFF9B3"
+background_color = "#1F2124"
+primary_color = "#8E5A5D"
+text_color = "#EFEBE6"
 
-workspace_colors = ["#7C788B"]
-special_workspace_colors = ["#B28280"]
+workspace_colors = ["#8E5A5D"]
+special_workspace_colors = ["#C27773"]
 
 [appearance.menu]
 opacity = 0.85

@@ -136,8 +136,8 @@ hl.config({
 
 hl.config({
 	input = {
-		kb_layout = "us, us",
-		kb_variant = "mac, intl",
+		kb_layout = "us",
+		kb_variant = "mac",
 		kb_model = "",
 		kb_options = "ctrl:nocaps,lv3:ralt_alt",
 		kb_rules = "",

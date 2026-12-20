@@ -123,3 +123,5 @@ config/jj
 config/jgit
 config/git
 config/mcp
+config/ccusage
+config/NecroDancer
