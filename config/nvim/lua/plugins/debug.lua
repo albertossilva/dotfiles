@@ -17,19 +17,25 @@ return {
       })
     end
 
-    -- Set keymaps to control the debugger
-    vim.keymap.set("n", "<leader>dh", dap.continue, { desc = "Continue" })
-    vim.keymap.set("n", "<leader>dj", dap.step_into, { desc = "Step Into" })
-    vim.keymap.set("n", "<leader>dk", dap.step_out, { desc = "Step Out" })
-    vim.keymap.set("n", "<leader>dl", dap.step_over, { desc = "Step Over" })
-    vim.keymap.set("n", "<leader>du", dapui.toggle, { desc = "Dap UI" })
-    vim.keymap.set("v", "<leader>de", dapui.eval, { desc = "Evaluate" })
+    local function k(key, command, description)
+      vim.keymap.set("n", key, command, { desc = description })
+    end
 
-    vim.keymap.set("n", "<leader>dd", "<CMD>DapNew Attach<CR>", { desc = "Debug" })
-    vim.keymap.set("n", "<leader>db", "<CMD>DapToggleBreakpoint<CR>", { desc = "Toggle Breakpoint" })
-    vim.keymap.set("n", "<leader>dB", function()
+    local function addBreakPointCondition()
       dap.set_breakpoint(vim.fn.input("Breakpoint condition: "))
-    end, { desc = "Set Conditional Breakpoint" })
+    end
+
+    -- Set keymaps to control the debugger
+    k("<leader>dh", dap.continue, "Continue")
+    k("<leader>dj", dap.step_into, "Step Into")
+    k("<leader>dk", dap.step_out, "Step Out")
+    k("<leader>dl", dap.step_over, "Step Over")
+    k("<leader>du", dapui.toggle, "Dap UI")
+    k("<leader>de", dapui.eval, "Evaluate")
+
+    k("<leader>dd", "<CMD>DapNew Attach<CR>", "Debug")
+    k("<leader>db", "<CMD>DapToggleBreakpoint<CR>", "Toggle Breakpoint")
+    k("<leader>dB", addBreakPointCondition, "Set Conditional Breakpoint")
 
     dap.adapters["pwa-node"] = {
       type = "server",

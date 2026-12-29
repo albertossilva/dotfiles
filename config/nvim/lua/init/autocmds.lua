@@ -37,8 +37,25 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 })
 
 -- Highlight Yanked Text
-vim.api.nvim_create_autocmd({ "TextYankPost" }, {
+vim.api.nvim_create_autocmd({ "TextYankPost", "TextPutPost" }, {
+  desc = "Highlight yanked text",
+  group = vim.api.nvim_create_augroup("highlight-yank-put", { clear = true }),
   callback = function()
-    vim.highlight.on_yank({ higroup = "Visual", timeout = 300 })
+    vim.hl.hl_op({
+      higroup = "Visual",
+      timeout = 300,
+    })
+  end,
+})
+
+vim.api.nvim_create_autocmd("FileType", {
+  pattern = {
+    "javascript",
+    "javascriptreact",
+    "typescript",
+    "typescriptreact",
+  },
+  callback = function()
+    vim.treesitter.start()
   end,
 })

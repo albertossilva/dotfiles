@@ -166,15 +166,14 @@ return {
           map("[d", "<Cmd>Lspsaga diagnostic_jump_prev<CR>", "Jump to previous diagnostic")
           map("]d", "<Cmd>Lspsaga diagnostic_jump_next<CR>", "Jump to next diagnostic")
 
-          map("gD", vim.lsp.buf.declaration, "[g]oto [D]eclaration")
-          bufferMap("gd", "<Cmd>Lspsaga goto_definition<CR>", "[g]oto [d]efinition")
-          bufferMap("gO", require("telescope.builtin").lsp_document_symbols, "[g]et document symb[O]ls")
-          bufferMap("K", vim.lsp.buf.hover, "Des[k]cribe Type")
-          map("<Leader>.", "<Cmd>Lspsaga code_action<CR>", "Code [a]ction")
-          map("<leader>ld", "<Cmd>Lspsaga show_buf_diagnostics<CR>", "Show [d]iagnostics")
-          map("<leader>lF", "<Cmd>Lspsaga finder<CR>", "LSP [f]inder")
-          map("<leader>lr", "<Cmd>Lspsaga rename<CR>", "[r]e[n]ame")
-          map("<leader>lR", require("telescope.builtin").lsp_references, "[g]oto [r]eferences")
+          bufferMap("gd", "<Cmd>Lspsaga goto_definition<CR>", "Goto definition")
+          bufferMap("gO", require("telescope.builtin").lsp_document_symbols, "Get document symbols")
+          bufferMap("K", vim.lsp.buf.hover, "Describe Type")
+          map("<Leader>.", "<Cmd>Lspsaga code_action<CR>", "Code action")
+          map("<leader>ld", "<Cmd>Lspsaga show_buf_diagnostics<CR>", "Show diagnostics")
+          map("<leader>lF", "<Cmd>Lspsaga finder<CR>", "LSP finder")
+          map("<leader>lr", "<Cmd>Lspsaga rename<CR>", "rename")
+          map("<leader>lR", require("telescope.builtin").lsp_references, "goto references")
 
           local client = vim.lsp.get_client_by_id(event.data.client_id)
           if client and client.server_capabilities.documentHighlightProvider then
@@ -203,5 +202,25 @@ return {
     config = function()
       require("nvim_comment").setup()
     end,
+  },
+  {
+    "nvim-treesitter/nvim-treesitter",
+    lazy = false,
+    config = function()
+      require("nvim-treesitter").setup()
+
+      require("nvim-treesitter").install({
+        "javascript",
+        "typescript",
+        "tsx",
+        "css",
+        "styled",
+      })
+    end,
+  },
+  {
+    "catgoose/nvim-colorizer.lua",
+    event = "BufReadPre",
+    opts = { parsers = { css = true } },
   },
 }

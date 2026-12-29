@@ -67,14 +67,7 @@ return {
         { pattern = "format", icon = " ", color = "cyan" },
         { pattern = "debug", icon = "󰃤 ", color = "red" },
         { pattern = "code", icon = " ", color = "orange" },
-        { pattern = "notif", icon = "󰵅 ", color = "blue" },
         { pattern = "toggle", icon = " ", color = "yellow" },
-        { pattern = "session", icon = " ", color = "azure" },
-        { pattern = "exit", icon = "󰈆 ", color = "red" },
-        { pattern = "quit", icon = "󰈆 ", color = "red" },
-        { pattern = "tab", icon = "󰓩 ", color = "purple" },
-        { pattern = "ai", icon = " ", color = "green" },
-        { pattern = "ui", icon = "󰙵 ", color = "cyan" },
       }
 
       local setup = {
@@ -189,31 +182,34 @@ return {
 
       wk.setup(setup)
       wk.add({
+        --NvimTree
+        k("e", "<cmd>NvimTreeToggle<cr>", "Explorer", i(icons.explorer, "yellow")),
+        k("e", "<cmd>NvimTreeToggle<cr>", "Explorer", i(icons.explorer, "yellow"), "v"),
+        k("E", "<cmd>NvimTreeFindFileToggle<cr>", "Reveal in Explorer", i(icons.explorer, "yellow")),
+        k("E", "<cmd>NvimTreeFindFileToggle<cr>", "Reveal in Explorer", i(icons.explorer, "yellow"), "v"),
+
+        --Telescope
         k("<leader>", "<cmd>Telescope find_files<cr>", "Find Files", i("󰱼", "purple")),
-        -- letters
         k("b", "<cmd>Telescope buffers<cr>", "Buffers"),
         k("c", "<cmd>bdelete<CR>", "Close Buffer"),
-        k("e", "<cmd>NvimTreeToggle<cr>", "Explorer", i(icons.explorer, "yellow")),
-        k("E", "<cmd>NvimTreeFindFileToggle<cr>", "Reveal in Explorer", i(icons.explorer, "yellow")),
         k("F", "<cmd>Telescope live_grep theme=ivy<cr>", "Find (live grep)", i("󱪦", "purple")),
         k("k", "<cmd>Telescope current_buffer_fuzzy_find<cr>", "Fuzzy and go", i("󱎸", "green")),
+
         k("n", next_reference, "Next occurence", i(icons.swapRight)),
         k("p", prev_reference, "Previous occurence", i(icons.swapLeft)),
-        k("/", "<cmd>CommentToggle<cr>", "Toggle Comment"),
+        k("/", "<cmd>CommentToggle<cr>", "Toggle Comment", i("//", "yellow")),
+        k("/", "<cmd>'<,'>CommentToggle<cr>", "Toggle Comment", i("//", "yellow"), "v"),
 
-        -- Hiding not wanted stuff
-        { "<leader>fmt", hidden = true },
-
+        { "<leader>d", group = "Debugging" },
         -- Finders
         { "<leader>f", group = "Finders" },
         k("fc", "<cmd>Telescope colorscheme enable_preview=true<cr>", "Colorscheme", i("", "red")),
         k("ff", "<cmd>Telescope find_files hidden=true<cr>", "Find files (include hidden)", i("󰱼", "cyan")),
         k("fg", "<cmd>Telescope git_files<cr>", "Git Files"),
-        k("fk", "<cmd>Telescope keymaps<cr>", "Key maps", i("󰌌", "green")),
+        k("fk", "<cmd>Telescope keymaps<cr>", "Keymaps", i("󰌌", "green")),
         k("ft", "<cmd>Telescope<cr>", "Telescope"),
         k("fr", "<cmd>Telescope oldfiles<cr>", "Open Recent File", i("󰔠", "orange")),
         k("fs", "<cmd>Telescope commands<cr>", "Commands", i("", "azure")),
-        --NvimTree
         -- Git
         { "<leader>g", group = "Git" },
         k("gb", "<cmd>Telescope git_branches<cr>", "Switch to branch", i("")),
@@ -235,7 +231,6 @@ return {
             timeout_ms = 1000,
           })
         end, "Format"),
-        k("li", "<cmd>LspInfo<cr>", "Info", i("", "yellow")),
 
         -- Lazy Plugin Manager
         { "<leader>p", group = "Plugins (Lazy)" },

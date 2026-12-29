@@ -329,7 +329,7 @@ set_workspace({ class = "Postman" }, 3)
 set_workspace({ class = "steam" }, 5)
 set_workspace({ class = "Spotify" }, 10)
 
-force_float("org.pulseaudio.pavucontrol", { size = "1000 600", pin = true })
+force_float("org.pulseaudio.pavucontrol", { size = "1200 600", pin = true })
 force_float("blueman-manager", { size = "800 500", pin = true })
 force_float("nm-connection-editor", { size = "900 600", pin = true })
 force_float("io.missioncenter.MissionCenter", { size = "1200 800", pin = true })

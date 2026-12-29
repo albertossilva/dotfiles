@@ -59,7 +59,7 @@ return {
     opts = {},
     dependencies = { "kyazdani42/nvim-web-devicons" },
     config = function()
-      vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+      vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Oil or parent" })
 
       require("oil").setup({
         default_file_explorer = true,
@@ -74,8 +74,6 @@ return {
           ["<C-l>"] = "actions.refresh",
           ["-"] = "actions.parent",
           ["_"] = "actions.open_cwd",
-          ["`"] = "actions.cd",
-          ["~"] = "actions.tcd",
           ["gs"] = "actions.change_sort",
           ["gx"] = "actions.open_external",
           ["g."] = "actions.toggle_hidden",

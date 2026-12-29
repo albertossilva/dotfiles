@@ -14,16 +14,16 @@ return {
       window = {
         layout = "vertical",
         width = 0.4,
-      }
+      },
     },
   },
-  {
-    "greggh/claude-code.nvim",
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    config = function()
-      require("claude-code").setup()
-    end,
-  },
+  -- {
+  --   "greggh/claude-code.nvim",
+  --   dependencies = {
+  --     "nvim-lua/plenary.nvim",
+  --   },
+  --   config = function()
+  --     require("claude-code").setup()
+  --   end,
+  -- },
 }

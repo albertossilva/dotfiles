@@ -69,7 +69,7 @@ return {
     Project = "",
     Dashboard = "",
     History = "",
-    Comment = "",
+    Comment = "//",
     Bug = "",
     Code = "",
     Telescope = "",
